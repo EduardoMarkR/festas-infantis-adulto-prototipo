@@ -3,343 +3,526 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Espaço Mark Solutions | Eventos Premium</title>
+
+  <title>Mark Solutions | Festas Infantis e Adultas com Espaços Temáticos</title>
   <meta
     name="description"
-    content="Espaço Mark Solutions: um espaço sofisticado para casamentos, aniversários, corporativos e celebrações inesquecíveis."
+    content="Espaços para festas infantis e adultas com ambiente em shopping, salão de festas, equipe recreativa, penteados, desenhos e experiências temáticas inesquecíveis."
   />
+  <meta
+    name="keywords"
+    content="festa infantil, festa adulta, buffet infantil, salão de festas, espaço para festas, recreação infantil, festa temática"
+  />
+
+  <meta property="og:title" content="Mark Solutions | Festas Infantis e Adultas com Espaços Temáticos" />
+  <meta
+    property="og:description"
+    content="Celebre em espaços encantadores com recreação, penteados, desenhos e temáticas especiais para festas infantis e adultas."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero-festas.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="site-header" id="header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">MS</span>
-        <span class="brand-text">Espaço Mark Solutions</span>
-      </a>
+  <header class="site-header" id="topo">
+    <div class="container header-wrap">
+      <a href="index.html" class="logo">
+  <img src="assets/logo.png" alt="Mark Solutions" class="logo-img" />
 
-      <nav class="nav" id="nav">
-        <a href="#inicio">Início</a>
+  <span class="logo-text">
+    <strong>Mark Solutions</strong>
+    <small>Eventos que encantam</small>
+  </span>
+</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
         <a href="#sobre">Sobre</a>
-        <a href="#eventos">Eventos</a>
-        <a href="#estrutura">Estrutura</a>
+        <a href="#servicos">Serviços</a>
+        <a href="espacos.html">Conheça nossos espaços</a>
         <a href="#galeria">Galeria</a>
-        <a href="#depoimentos">Depoimentos</a>
         <a href="blog.html">Blog</a>
         <a href="#contato">Contato</a>
+        <a href="#contato" class="btn btn-nav">Solicitar orçamento</a>
       </nav>
-
-      <div class="header-actions">
-        <a class="btn btn-outline btn-sm hide-mobile" href="#contato">Solicitar orçamento</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="inicio">
+    <section class="hero hero-bg">
       <div class="hero-overlay"></div>
-      <div class="container hero-content reveal">
-        <p class="eyebrow">Eventos com elegância, presença e memória</p>
-        <h1>Um espaço premium para celebrar momentos realmente especiais</h1>
-        <p class="hero-text">
-          Casamentos, aniversários, eventos sociais e corporativos em um ambiente
-          sofisticado, acolhedor e pensado para impressionar do primeiro olhar ao último detalhe.
+
+      <div class="container hero-center">
+        <span class="eyebrow light-eyebrow">
+          Festas infantis e adultas com espaços temáticos
+        </span>
+
+        <h1>
+          Celebrações que criam
+          <span>memórias inesquecíveis.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Espaços completos, recreação, temáticas e experiências únicas para todas as idades.
         </p>
 
-        <div class="hero-actions">
+        <div class="hero-actions center">
           <a href="#contato" class="btn btn-primary">Quero fazer meu evento</a>
-          <a href="#galeria" class="btn btn-secondary">Ver o espaço</a>
-        </div>
-      </div>
-
-      <div class="hero-scroll">
-      
-      </div>
-    </section>
-
-    <section class="section section-intro">
-      <div class="container stats-grid reveal">
-        <div class="stat-card">
-          <strong>+120</strong>
-          <span>eventos realizados</span>
-        </div>
-        <div class="stat-card">
-          <strong>Premium</strong>
-          <span>experiência visual e estrutural</span>
-        </div>
-        <div class="stat-card">
-          <strong>Versátil</strong>
-          <span>para social e corporativo</span>
-        </div>
-        <div class="stat-card">
-          <strong>Completo</strong>
-          <span>ambiente pronto para receber</span>
+          <a href="espacos.html" class="btn btn-secondary">Conheça os espaços</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="sobre">
-      <div class="container split-grid">
-        <div class="split-content reveal">
-          <p class="section-tag">Sobre o espaço</p>
-          <h2 class="section-title">Sofisticação, conforto e atmosfera memorável</h2>
-          <p class="section-text">
-            O Espaço Mark Solutions foi pensado para receber eventos com um padrão visual elevado,
-            conforto para os convidados e flexibilidade para diferentes formatos de celebração.
-          </p>
-          <p class="section-text">
-            Nossa proposta une estética contemporânea, ambiente acolhedor e uma base estrutural
-            que valoriza cada detalhe da produção, da decoração à experiência final.
-          </p>
-        </div>
-
-        <div class="split-visual reveal">
-          <div class="image-card image-tall"></div>
-        </div>
+    <section class="brands-bar">
+      <div class="container brands-wrap">
+        <span>Festas infantis, festas adultas, ambientes temáticos, recreação, penteados e momentos cheios de encanto</span>
       </div>
     </section>
 
-    <section class="section section-soft" id="eventos">
+    <section class="section about-section" id="sobre">
+  <div class="container about-grid single-card-layout">
+    <div class="about-content">
+      <span class="eyebrow">Sobre a Mark Solutions</span>
+      <h2>Um espaço pensado para celebrar com leveza, beleza e experiência.</h2>
+      <p class="about-lead">
+        Criamos festas infantis e adultas em ambientes acolhedores, com temáticas especiais,
+        equipe recreativa e estrutura preparada para transformar cada comemoração em uma lembrança marcante.
+      </p>
+
+      <div class="about-tags">
+        <span>Festas infantis e adultas</span>
+        <span>Unidade em shopping</span>
+        <span>Salão de festas</span>
+        <span>Equipe recreativa</span>
+        <span>Desenhos e penteados</span>
+        <span>Temáticas especiais</span>
+      </div>
+    </div>
+
+    <div class="about-brand-card">
+      <div class="about-brand-card-inner">
+        <img src="assets/banner_Mark.png" alt="Logo da Mark Solutions" class="about-brand-logo" />
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="section dark-section" id="servicos">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-tag">Eventos</p>
-          <h2 class="section-title">Um espaço versátil para diferentes ocasiões</h2>
-          <p class="section-subtext">
-            Estrutura pensada para adaptar o ambiente ao estilo, porte e proposta do seu evento.
+        <div class="section-heading">
+          <span class="eyebrow">Serviços</span>
+          <h2>Mais do que um salão, uma experiência completa para celebrar</h2>
+          <p>
+            Criamos ambientes e momentos que deixam a festa mais leve, mais bonita e mais especial.
           </p>
         </div>
 
-        <div class="cards-grid cards-4">
-          <article class="feature-card reveal">
-            <div class="feature-icon">💍</div>
-            <h3>Casamentos</h3>
-            <p>
-              Um cenário elegante para cerimônias e recepções cheias de personalidade.
-            </p>
+        <div class="cards-grid">
+          <article class="service-card service-card-party">
+            <div class="card-icon"></div>
+            <h3>Festas infantis</h3>
+            <p>Ambientes alegres e acolhedores para aniversários cheios de magia e diversão.</p>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">🎉</div>
-            <h3>Aniversários</h3>
-            <p>
-              Celebrações intimistas ou marcantes, com atmosfera sofisticada e acolhedora.
-            </p>
+          <article class="service-card service-card-party">
+            <div class="card-icon"></div>
+            <h3>Festas adultas</h3>
+            <p>Espaços versáteis e elegantes para comemorações com personalidade.</p>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">💼</div>
-            <h3>Corporativos</h3>
-            <p>
-              Eventos empresariais com estrutura adequada para encontros, lançamentos e confraternizações.
-            </p>
+          <article class="service-card service-card-party">
+            <div class="card-icon"></div>
+            <h3>Equipe recreativa</h3>
+            <p>Profissionais preparados para entreter e acompanhar as crianças durante o evento.</p>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">🥂</div>
-            <h3>Eventos sociais</h3>
-            <p>
-              Formatos personalizados para recepções, jantares, noivados e ocasiões especiais.
-            </p>
+          <article class="service-card service-card-party">
+            <div class="card-icon"></div>
+            <h3>Desenhos infantis</h3>
+            <p>Momentos criativos para estimular imaginação e diversão durante a festa.</p>
+          </article>
+
+          <article class="service-card service-card-party">
+            <div class="card-icon"></div>
+            <h3>Penteados</h3>
+            <p>Um toque especial para deixar as crianças ainda mais encantadas com a experiência.</p>
+          </article>
+
+          <article class="service-card service-card-party">
+            <div class="card-icon"></div>
+            <h3>Temáticas especiais</h3>
+            <p>Futurística, Medieval e outras propostas para criar ambientes únicos.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="estrutura">
+    <section class="section" id="tematicas-home">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-tag">Estrutura</p>
-          <h2 class="section-title">Tudo o que valoriza a experiência do seu evento</h2>
-        </div>
-
-        <div class="structure-grid">
-          <div class="structure-card reveal">
-            <h3>Ambiente elegante</h3>
-            <p>Arquitetura visual refinada e composição ideal para eventos premium.</p>
-          </div>
-          <div class="structure-card reveal">
-            <h3>Espaço versátil</h3>
-            <p>Layouts flexíveis para diferentes formatos, estilos de decoração e circulação.</p>
-          </div>
-          <div class="structure-card reveal">
-            <h3>Área para recepção</h3>
-            <p>Entrada pensada para causar uma ótima primeira impressão nos convidados.</p>
-          </div>
-          <div class="structure-card reveal">
-            <h3>Clima acolhedor</h3>
-            <p>Conforto visual e atmosfera ideal para criar memórias agradáveis.</p>
-          </div>
-          <div class="structure-card reveal">
-            <h3>Produção facilitada</h3>
-            <p>Base adequada para fotógrafos, decoradores, buffet e operação do evento.</p>
-          </div>
-          <div class="structure-card reveal">
-            <h3>Experiência completa</h3>
-            <p>Um espaço que une estética, funcionalidade e presença em cada detalhe.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark" id="galeria">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-tag">Galeria</p>
-          <h2 class="section-title light">Ambientes que falam por si</h2>
-          <p class="section-subtext light">
-            Substitua essas áreas por fotos reais do espaço para elevar muito o nível do projeto.
+        <div class="section-heading">
+          <span class="eyebrow">Conheça os estilos</span>
+          <h2>Escolha o universo que combina com a sua festa</h2>
+          <p>
+            Cada temática cria uma atmosfera diferente e torna o evento muito mais marcante.
           </p>
         </div>
 
-        <div class="gallery-grid">
-          <div class="gallery-item large reveal"></div>
-          <div class="gallery-item reveal"></div>
-          <div class="gallery-item reveal"></div>
-          <div class="gallery-item reveal"></div>
-          <div class="gallery-item wide reveal"></div>
+        <div class="portfolio-grid">
+          <article class="portfolio-card">
+            <img src="assets/espaco-futuristico.png" alt="Espaço Futurístico" />
+            <div class="portfolio-content">
+              <h3>Futurística</h3>
+              <p>Um ambiente vibrante, moderno e visualmente impactante para festas cheias de energia.</p>
+              <a href="espacos.html" class="read-more">Ver espaço</a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <img src="assets/espaco-medieval.jpg" alt="Espaço Medieval" />
+            <div class="portfolio-content">
+              <h3>Medieval</h3>
+              <p>Uma proposta encantada com clima lúdico, fantasia e sensação de aventura.</p>
+              <a href="espacos.html" class="read-more">Ver espaço</a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <img src="assets/galeria-3.png" alt="Espaço para festa adulta" />
+            <div class="portfolio-content">
+              <h3>Eventos versáteis</h3>
+              <p>Espaços adaptáveis para aniversários adultos, comemorações e encontros especiais.</p>
+              <a href="#contato" class="read-more">Solicitar orçamento</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="depoimentos">
+    <section class="section testimonials-section">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-tag">Depoimentos</p>
-          <h2 class="section-title">A experiência é tão importante quanto o espaço</h2>
+        <div class="section-heading">
+          <span class="eyebrow">Diferenciais</span>
+          <h2>Por que celebrar com a Mark Solutions faz diferença</h2>
+          <p>
+            Cuidamos da experiência completa para que a comemoração seja linda, leve e memorável.
+          </p>
         </div>
 
-        <div class="testimonial-grid">
-          <article class="testimonial-card reveal">
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
             <p>
-              “O ambiente é lindo, elegante e muito acolhedor. Nosso evento ficou exatamente
-              com o nível que queríamos.”
+              “As crianças ficam envolvidas com as atividades e os adultos conseguem aproveitar o momento com mais tranquilidade.”
             </p>
-            <strong>Camila & Rafael</strong>
+            <strong>Mais leveza</strong>
           </article>
 
-          <article class="testimonial-card reveal">
+          <article class="testimonial-card">
             <p>
-              “A estrutura ajuda muito na produção. O espaço já entrega uma presença visual incrível.”
+              “Os temas mudam totalmente a sensação da festa. O ambiente deixa de ser comum e vira uma experiência.”
             </p>
-            <strong>Mariana Lopes</strong>
+            <strong>Mais encanto</strong>
           </article>
 
-          <article class="testimonial-card reveal">
+          <article class="testimonial-card">
             <p>
-              “Foi uma experiência sofisticada do começo ao fim. Todos os convidados elogiaram.”
+              “Ter boa localização e estrutura faz toda a diferença para quem está organizando o evento.”
             </p>
-            <strong>Grupo Solaris</strong>
+            <strong>Mais praticidade</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Galeria</span>
+          <h2>Veja um pouco da atmosfera dos nossos eventos</h2>
+          <p>
+            Clique em qualquer imagem para abrir a visualização completa com navegação, miniaturas e arraste no celular.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-card">
+            <img
+              src="assets/galeria-1.jpg"
+              alt="Espaço decorado para festa infantil"
+              class="gallery-image"
+              data-full="assets/galeria-1.jpg"
+            />
+            <div class="portfolio-content">
+              <h3>Ambiente decorado</h3>
+              <p>Uma recepção visualmente encantadora para começar o evento com impacto.</p>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <img
+              src="assets/galeria-2.jpg"
+              alt="Equipe recreativa com crianças"
+              class="gallery-image"
+              data-full="assets/galeria-2.jpg"
+            />
+            <div class="portfolio-content">
+              <h3>Recreação infantil</h3>
+              <p>Atividades que mantêm as crianças entretidas e felizes durante a festa.</p>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <img
+              src="assets/galeria-3.png"
+              alt="Salão para festa adulta"
+              class="gallery-image"
+              data-full="assets/galeria-3.png"
+            />
+            <div class="portfolio-content">
+              <h3>Eventos adultos</h3>
+              <p>Um espaço versátil para celebrar com elegância e personalidade.</p>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <img
+              src="assets/galeria-4.webp"
+              alt="Festa temática com decoração especial"
+              class="gallery-image"
+              data-full="assets/galeria-4.webp"
+            />
+            <div class="portfolio-content">
+              <h3>Temáticas especiais</h3>
+              <p>Experiências visuais que deixam a comemoração ainda mais memorável.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container faq-wrap">
+        <div class="section-heading left-align">
+          <span class="eyebrow">Perguntas frequentes</span>
+          <h2>Dúvidas comuns de quem quer organizar uma festa com tranquilidade</h2>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item active">
+            <button class="faq-question">
+              Vocês fazem festas infantis e adultas?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sim. Nossos espaços recebem tanto festas infantis quanto comemorações adultas, com ambientação adaptada ao estilo do evento.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question">
+              Há atividades para as crianças?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sim. Contamos com equipe recreativa e atividades como desenhos e penteados para tornar a experiência ainda mais divertida.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question">
+              Os espaços têm temas diferentes?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sim. Temos propostas como Futurística e Medieval, além de ambientes versáteis para outros estilos de festa.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question">
+              Posso ver localização e mapas?
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sim. A página “Conheça nossos espaços” mostra temática, endereço e Google Maps de cada unidade.
+              </p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section cta-section">
-      <div class="container cta-box reveal">
+      <div class="container cta-box cta-box-party">
         <div>
-          <p class="section-tag">Seu próximo evento começa aqui</p>
-          <h2>Vamos criar uma experiência à altura da sua ocasião</h2>
+          <span class="eyebrow">Próximo passo</span>
+          <h2>Sua festa merece um espaço bonito, funcional e cheio de experiências especiais.</h2>
+          <p>Vamos montar uma proposta que combine com a energia do seu evento.</p>
         </div>
-        <a href="#contato" class="btn btn-primary">Solicitar atendimento</a>
+        <a href="#contato" class="btn btn-primary">Solicitar orçamento</a>
       </div>
     </section>
 
-    <section class="section section-soft" id="contato">
+    <section class="section contact-section" id="contato">
       <div class="container contact-grid">
-        <div class="contact-info reveal">
-          <p class="section-tag">Contato</p>
-          <h2 class="section-title">Solicite um orçamento</h2>
-          <p class="section-text">
-            Fale com a nossa equipe para verificar disponibilidade, conhecer melhor o espaço
-            e entender como podemos receber seu evento.
+        <div class="contact-text">
+          <span class="eyebrow">Contato</span>
+          <h2>Vamos planejar sua festa com mais encanto, organização e diversão</h2>
+          <p>
+            Preencha os dados abaixo. Ao enviar, será aberta uma conversa no WhatsApp com a mensagem pronta.
           </p>
 
-          <ul class="contact-list">
-            <li><strong>WhatsApp:</strong> (11) 99999-9999</li>
-            <li><strong>E-mail:</strong> contato@espacomarksolutions.com.br</li>
-            <li><strong>Localização:</strong> São Paulo - SP</li>
-          </ul>
+          <div class="contact-highlights">
+            <div>
+              <strong>Eventos infantis e adultos</strong>
+              <span>Mais flexibilidade para diferentes ocasiões</span>
+            </div>
+            <div>
+              <strong>Recreação e atividades</strong>
+              <span>Mais tranquilidade para as famílias</span>
+            </div>
+            <div>
+              <strong>Temáticas especiais</strong>
+              <span>Mais personalidade para o evento</span>
+            </div>
+          </div>
         </div>
 
-        <form class="contact-form reveal" id="form-contato">
-          <div class="form-group">
-            <label for="nome">Nome</label>
-            <input type="text" id="nome" name="nome" placeholder="Seu nome" />
+        <form class="contact-form" id="leadForm">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="input-group">
+              <label for="telefone">WhatsApp</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required />
+            </div>
           </div>
 
-          <div class="form-group">
+          <div class="input-group">
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" />
+            <input type="email" id="email" name="email" placeholder="voce@email.com" required />
           </div>
 
-          <div class="form-group">
-            <label for="tipoEvento">Tipo de evento</label>
-            <select id="tipoEvento" name="tipoEvento">
+          <div class="input-group">
+            <label for="servico">Tipo de evento</label>
+            <select id="servico" name="servico" required>
               <option value="">Selecione</option>
-              <option>Casamento</option>
-              <option>Aniversário</option>
-              <option>Corporativo</option>
-              <option>Evento social</option>
+              <option>Festa infantil</option>
+              <option>Festa adulta</option>
+              <option>Festa temática</option>
+              <option>Quero conhecer os espaços</option>
             </select>
           </div>
 
-          <div class="form-group">
+          <div class="input-group">
             <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Conte um pouco sobre o seu evento"></textarea>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              rows="5"
+              placeholder="Me conte a data, a temática desejada e como você imagina a festa"
+              required
+            ></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">Enviar mensagem</button>
+          <button type="submit" class="btn btn-primary btn-full">Enviar no WhatsApp</button>
+          <p class="form-note">
+            Ao enviar, você concorda com nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.
+          </p>
         </form>
       </div>
     </section>
   </main>
 
-  <a
-  href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20o%20Espaço%20Mark%20Solutions."
-  class="whatsapp-float"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Falar no WhatsApp"
->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 32 32"
-    aria-hidden="true"
-    class="whatsapp-icon"
-  >
-    <path
-      fill="currentColor"
-      d="M19.11 17.23c-.27-.14-1.6-.79-1.84-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.31.2-.58.07-.27-.14-1.12-.41-2.14-1.31-.79-.71-1.33-1.59-1.48-1.86-.16-.27-.02-.42.12-.56.12-.12.27-.31.41-.47.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.47-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.45-.61-.46h-.52c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.14.18 1.9 2.9 4.61 4.07.65.28 1.16.45 1.56.58.66.21 1.26.18 1.73.11.53-.08 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31z"
-    />
-    <path
-      fill="currentColor"
-      d="M16.03 3.2C8.95 3.2 3.2 8.95 3.2 16.03c0 2.25.59 4.44 1.71 6.37L3 29l6.78-1.87a12.75 12.75 0 0 0 6.25 1.69h.01c7.08 0 12.83-5.75 12.83-12.83S23.11 3.2 16.03 3.2zm0 23.45h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.02 1.11 1.08-3.92-.25-.4a10.61 10.61 0 1 1 9 4.92z"
-    />
-  </svg>
-  
-  </a>
-
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 Espaço Mark Solutions. Todos os direitos reservados.</p>
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-mark">M</span>
+          <span class="logo-text">
+            <strong>Mark Solutions</strong>
+            <small>Eventos que encantam</small>
+          </span>
+        </a>
+        <p>
+          Espaços para festas infantis e adultas com estrutura completa, recreação, atividades e ambientes temáticos.
+        </p>
+      </div>
+
       <div class="footer-links">
-        <a href="index.html">Início</a>
-        <a href="blog.html">Blog</a>
-        <a href="#contato">Contato</a>
+        <div>
+          <h4>Navegação</h4>
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="espacos.html">Conheça nossos espaços</a>
+          <a href="blog.html">Blog</a>
+          <a href="#contato">Contato</a>
+        </div>
+
+        <div>
+          <h4>Institucional</h4>
+          <a href="politica-de-privacidade.html">Política de Privacidade</a>
+          <a href="#topo">Voltar ao topo</a>
+        </div>
       </div>
     </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Mark Solutions. Todos os direitos reservados.</p>
+    </div>
   </footer>
+
+  <a href="#contato" class="floating-cta">Solicitar orçamento</a>
+
+  <a
+    href="https://wa.me/5511999999999"
+    class="whatsapp-float"
+    target="_blank"
+    aria-label="Fale no WhatsApp"
+  >
+    <img src="assets/whatsapp.png" alt="WhatsApp" />
+  </a>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">&times;</button>
+
+      <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Imagem anterior">&#10094;</button>
+
+      <div class="lightbox-stage" id="lightboxStage">
+        <img id="lightboxImage" src="" alt="Imagem ampliada" />
+      </div>
+
+      <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Próxima imagem">&#10095;</button>
+
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

@@ -1,171 +1,282 @@
-const header = document.getElementById("header");
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("nav");
-const revealElements = document.querySelectorAll(".reveal");
+document.addEventListener("DOMContentLoaded", function () {
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
 
-// HEADER SCROLL
-function handleHeaderScroll() {
-  if (!header) return;
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", function () {
+      mainNav.classList.toggle("active");
+    });
 
-  if (window.scrollY > 40) {
-    header.classList.add("scrolled");
-  } else {
-    header.classList.remove("scrolled");
+    const navLinks = mainNav.querySelectorAll("a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("active");
+      });
+    });
   }
-}
 
-window.addEventListener("scroll", handleHeaderScroll);
-handleHeaderScroll();
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    const question = item.querySelector(".faq-question");
+    if (!question) return;
 
-// MENU MOBILE
-if (menuToggle && nav) {
-  menuToggle.addEventListener("click", () => {
-    nav.classList.toggle("active");
-    menuToggle.classList.toggle("active");
-  });
-
-  document.querySelectorAll(".nav a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("active");
-      menuToggle.classList.remove("active");
+    question.addEventListener("click", function () {
+      const isActive = item.classList.contains("active");
+      faqItems.forEach((faq) => faq.classList.remove("active"));
+      if (!isActive) item.classList.add("active");
     });
   });
-}
 
-// ANIMAÇÃO REVEAL
-function revealOnScroll() {
-  const triggerBottom = window.innerHeight * 0.9;
+  const leadForm = document.getElementById("leadForm");
+  if (leadForm) {
+    leadForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-  revealElements.forEach((element) => {
-    const boxTop = element.getBoundingClientRect().top;
+      const nome = document.getElementById("nome")?.value.trim() || "";
+      const telefone = document.getElementById("telefone")?.value.trim() || "";
+      const email = document.getElementById("email")?.value.trim() || "";
+      const servico = document.getElementById("servico")?.value.trim() || "";
+      const mensagem = document.getElementById("mensagem")?.value.trim() || "";
 
-    if (boxTop < triggerBottom) {
-      element.classList.add("active");
-    }
-  });
-}
+      const numeroWhatsApp = "5511999999999"; // TROQUE PELO SEU NÚMERO
 
-window.addEventListener("scroll", revealOnScroll);
-window.addEventListener("load", revealOnScroll);
+      const texto = `Olá! Me chamo ${nome}.
+WhatsApp: ${telefone}
+E-mail: ${email}
+Tipo de evento: ${servico}
 
-// FORMULÁRIO
-const form = document.getElementById("form-contato");
+Mensagem:
+${mensagem}`;
 
-if (form) {
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const nome = document.getElementById("nome")?.value.trim();
-    const email = document.getElementById("email")?.value.trim();
-    const mensagem = document.getElementById("mensagem")?.value.trim();
-
-    if (!nome || !email || !mensagem) {
-      alert("Por favor, preencha os campos obrigatórios.");
-      return;
-    }
-
-    alert("Mensagem enviada com sucesso! Em breve entraremos em contato.");
-    form.reset();
-  });
-}
-
-// BLOG SEARCH + FILTER + TAGS
-const blogSearch = document.getElementById("blogSearch");
-const blogFilter = document.getElementById("blogFilter");
-const blogGrid = document.getElementById("blogGrid");
-const noResults = document.getElementById("noResults");
-const tagButtons = document.querySelectorAll(".tag-chip");
-
-let selectedTag = "todas";
-
-function normalizeText(text) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-}
-
-function filterBlogPosts() {
-  if (!blogGrid) return;
-
-  const posts = blogGrid.querySelectorAll(".post-card");
-  const searchValue = blogSearch ? normalizeText(blogSearch.value) : "";
-  const filterValue = blogFilter ? normalizeText(blogFilter.value) : "todos";
-
-  let visibleCount = 0;
-
-  posts.forEach((post) => {
-    const title = normalizeText(post.dataset.title || "");
-    const category = normalizeText(post.dataset.category || "");
-    const tags = normalizeText(post.dataset.tags || "");
-
-    const matchesSearch =
-      title.includes(searchValue) ||
-      category.includes(searchValue) ||
-      tags.includes(searchValue);
-
-    const matchesCategory =
-      filterValue === "todos" || category === filterValue;
-
-    const matchesTag =
-      selectedTag === "todas" || tags.includes(normalizeText(selectedTag));
-
-    if (matchesSearch && matchesCategory && matchesTag) {
-      post.style.display = "block";
-      visibleCount++;
-    } else {
-      post.style.display = "none";
-    }
-  });
-
-  if (noResults) {
-    noResults.style.display = visibleCount === 0 ? "block" : "none";
-  }
-}
-
-if (blogSearch) {
-  blogSearch.addEventListener("input", filterBlogPosts);
-}
-
-if (blogFilter) {
-  blogFilter.addEventListener("change", filterBlogPosts);
-}
-
-if (tagButtons.length) {
-  tagButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      tagButtons.forEach((btn) => btn.classList.remove("active"));
-      button.classList.add("active");
-      selectedTag = button.dataset.tag || "todas";
-      filterBlogPosts();
+      const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank");
     });
-  });
-}
+  }
 
-// SCROLL SUAVE PARA ÂNCORAS
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    const targetId = this.getAttribute("href");
+  const blogSearch = document.getElementById("blogSearch");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const blogCards = document.querySelectorAll(".blog-card");
+  const noResults = document.getElementById("noResults");
 
-    if (targetId === "#") return;
+  let currentFilter = "all";
 
-    const target = document.querySelector(targetId);
+  function filterBlogPosts() {
+    if (!blogCards.length) return;
 
-    if (target) {
-      e.preventDefault();
+    const searchTerm = blogSearch ? blogSearch.value.toLowerCase().trim() : "";
+    let visibleCount = 0;
 
-      const offset = header ? header.offsetHeight : 0;
-      const topPosition =
-        target.getBoundingClientRect().top + window.pageYOffset - offset + 1;
+    blogCards.forEach((card) => {
+      const category = card.dataset.category || "";
+      const text = card.textContent.toLowerCase();
 
-      window.scrollTo({
-        top: topPosition,
-        behavior: "smooth",
+      const matchesFilter = currentFilter === "all" || category === currentFilter;
+      const matchesSearch = text.includes(searchTerm);
+
+      if (matchesFilter && matchesSearch) {
+        card.classList.remove("hidden");
+        visibleCount++;
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+
+    if (noResults) {
+      noResults.classList.toggle("hidden", visibleCount !== 0);
+    }
+  }
+
+  if (blogSearch) {
+    blogSearch.addEventListener("input", filterBlogPosts);
+  }
+
+  if (filterButtons.length) {
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        filterButtons.forEach((btn) => btn.classList.remove("active"));
+        this.classList.add("active");
+        currentFilter = this.dataset.filter;
+        filterBlogPosts();
+      });
+    });
+  }
+
+  filterBlogPosts();
+
+  /* LIGHTBOX PREMIUM */
+  const galleryImages = document.querySelectorAll(".gallery-image");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+  const lightboxThumbs = document.getElementById("lightboxThumbs");
+  const lightboxStage = document.getElementById("lightboxStage");
+
+  let galleryArray = [];
+  let currentImageIndex = 0;
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  if (
+    galleryImages.length &&
+    lightbox &&
+    lightboxImage &&
+    lightboxThumbs &&
+    lightboxCaption &&
+    lightboxCounter
+  ) {
+    galleryArray = Array.from(galleryImages).map((img) => ({
+      src: img.dataset.full || img.src,
+      thumb: img.src,
+      alt: img.alt || "Imagem da galeria"
+    }));
+
+    function buildThumbs() {
+      lightboxThumbs.innerHTML = "";
+
+      galleryArray.forEach((image, index) => {
+        const thumbButton = document.createElement("button");
+        thumbButton.className = "lightbox-thumb";
+        thumbButton.setAttribute("type", "button");
+        thumbButton.setAttribute("aria-label", `Abrir imagem ${index + 1}`);
+
+        const thumbImage = document.createElement("img");
+        thumbImage.src = image.thumb;
+        thumbImage.alt = image.alt;
+
+        thumbButton.appendChild(thumbImage);
+
+        thumbButton.addEventListener("click", function () {
+          goToImage(index);
+        });
+
+        lightboxThumbs.appendChild(thumbButton);
       });
     }
-  });
-});
 
-// CHAMADA INICIAL
-filterBlogPosts();
+    function updateThumbs() {
+      const thumbButtons = lightboxThumbs.querySelectorAll(".lightbox-thumb");
+      thumbButtons.forEach((thumb, index) => {
+        thumb.classList.toggle("active", index === currentImageIndex);
+      });
+    }
+
+    function renderImage(index, animate = true) {
+      const imageData = galleryArray[index];
+      if (!imageData) return;
+
+      if (animate) {
+        lightboxImage.classList.add("is-changing");
+      }
+
+      setTimeout(() => {
+        lightboxImage.src = imageData.src;
+        lightboxImage.alt = imageData.alt;
+        lightboxCaption.textContent = imageData.alt;
+        lightboxCounter.textContent = `${index + 1} / ${galleryArray.length}`;
+        updateThumbs();
+
+        requestAnimationFrame(() => {
+          lightboxImage.classList.remove("is-changing");
+        });
+      }, animate ? 120 : 0);
+    }
+
+    function openLightbox(index) {
+      currentImageIndex = index;
+      lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      renderImage(currentImageIndex, false);
+      updateThumbs();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("active");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function goToImage(index) {
+      currentImageIndex = index;
+      renderImage(currentImageIndex, true);
+    }
+
+    function showNextImage() {
+      currentImageIndex = (currentImageIndex + 1) % galleryArray.length;
+      renderImage(currentImageIndex, true);
+    }
+
+    function showPrevImage() {
+      currentImageIndex = (currentImageIndex - 1 + galleryArray.length) % galleryArray.length;
+      renderImage(currentImageIndex, true);
+    }
+
+    buildThumbs();
+
+    galleryImages.forEach((image, index) => {
+      image.addEventListener("click", function () {
+        openLightbox(index);
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+
+    if (lightboxBackdrop) {
+      lightboxBackdrop.addEventListener("click", closeLightbox);
+    }
+
+    if (lightboxNext) {
+      lightboxNext.addEventListener("click", showNextImage);
+    }
+
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener("click", showPrevImage);
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (!lightbox.classList.contains("active")) return;
+
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowRight") showNextImage();
+      if (event.key === "ArrowLeft") showPrevImage();
+    });
+
+    if (lightboxStage) {
+      lightboxStage.addEventListener(
+        "touchstart",
+        function (event) {
+          touchStartX = event.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+
+      lightboxStage.addEventListener(
+        "touchend",
+        function (event) {
+          touchEndX = event.changedTouches[0].screenX;
+          handleSwipe();
+        },
+        { passive: true }
+      );
+    }
+
+    function handleSwipe() {
+      const swipeDistance = touchEndX - touchStartX;
+
+      if (Math.abs(swipeDistance) < 50) return;
+
+      if (swipeDistance < 0) {
+        showNextImage();
+      } else {
+        showPrevImage();
+      }
+    }
+  }
+});
