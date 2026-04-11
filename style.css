@@ -15,6 +15,7 @@
   --gold: #ffcb63;
   --shadow: 0 24px 80px rgba(44, 20, 78, 0.2);
   --shadow-soft: 0 18px 48px rgba(78, 39, 122, 0.12);
+  --shadow-card: 0 24px 60px rgba(9, 5, 22, 0.16);
   --radius-xl: 30px;
   --radius-lg: 22px;
   --radius-md: 16px;
@@ -146,12 +147,13 @@ ul {
 }
 
 .btn-nav {
-  min-height: 46px;
-  padding: 0 20px;
+  min-height: 48px;
+  padding: 0 24px;
   background: #fff;
   color: var(--bg) !important;
   border-radius: 999px;
   font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 .btn-full {
@@ -162,8 +164,9 @@ ul {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(24, 12, 46, 0.88);
-  backdrop-filter: blur(14px);
+  background: rgba(27, 16, 49, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -182,19 +185,6 @@ ul {
   flex-shrink: 0;
 }
 
-.logo-mark {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #ff8dc3, #ffd36f);
-  color: #411738;
-  font-weight: 800;
-  font-size: 1.1rem;
-  box-shadow: 0 14px 34px rgba(255, 141, 195, 0.24);
-}
-
 .logo-text {
   display: flex;
   flex-direction: column;
@@ -210,6 +200,12 @@ ul {
 .logo-text small {
   color: rgba(255, 255, 255, 0.7);
   font-size: 0.78rem;
+}
+
+.logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
 }
 
 .main-nav {
@@ -250,20 +246,17 @@ ul {
   transition: var(--transition);
 }
 
-/* Corrige qualquer botão vazio perdido no menu */
 .main-nav a:empty {
   display: none !important;
 }
 
-/* HERO NOVO */
 .hero-bg {
   position: relative;
   min-height: 92vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    url("assets/hero-festas.png") center center / cover no-repeat;
+  background: url("assets/hero-festas.png") center center / cover no-repeat;
   overflow: hidden;
 }
 
@@ -271,8 +264,7 @@ ul {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at center, rgba(255, 255, 255, 0.06), transparent 45%);
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.06), transparent 45%);
   z-index: 1;
 }
 
@@ -281,7 +273,7 @@ ul {
   inset: 0;
   background:
     linear-gradient(180deg, rgba(24, 10, 41, 0.34), rgba(24, 10, 41, 0.56)),
-    linear-gradient(90deg, rgba(35, 12, 58, 0.20), rgba(35, 12, 58, 0.20));
+    linear-gradient(90deg, rgba(35, 12, 58, 0.2), rgba(35, 12, 58, 0.2));
   z-index: 1;
 }
 
@@ -345,47 +337,6 @@ ul {
   font-weight: 500;
 }
 
-.split-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 42px;
-  align-items: center;
-}
-
-.split-light h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.12;
-  margin-bottom: 18px;
-}
-
-.split-light p {
-  font-size: 1.04rem;
-  color: var(--text-soft);
-  margin-bottom: 26px;
-}
-
-.feature-list {
-  display: grid;
-  gap: 14px;
-}
-
-.dark-list li {
-  position: relative;
-  padding-left: 26px;
-  color: var(--text);
-}
-
-.dark-list li::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--primary);
-  position: absolute;
-  left: 0;
-  top: 9px;
-}
-
 .dark-section {
   background:
     radial-gradient(circle at top left, rgba(255, 203, 99, 0.08), transparent 24%),
@@ -404,7 +355,6 @@ ul {
 .blog-card,
 .portfolio-card,
 .sidebar-box,
-.panel-box,
 .contact-form,
 .post-cta-inline,
 .space-card,
@@ -426,63 +376,63 @@ ul {
 }
 
 .service-card-party {
-  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.06) 100%);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+}
+
+.service-card-party::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 34%),
+    linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.02) 100%);
+  pointer-events: none;
 }
 
 .card-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(255, 203, 99, 0.24), rgba(255, 91, 168, 0.28));
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 203, 99, 0.22), rgba(255, 91, 168, 0.28));
   margin-bottom: 22px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 18px 34px rgba(255, 91, 168, 0.16);
+  position: relative;
+  z-index: 1;
+}
+
+.card-icon i,
+.card-icon svg {
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  stroke-width: 2.2;
 }
 
 .service-card h3 {
-  font-size: 1.25rem;
+  position: relative;
+  z-index: 1;
+  font-size: 1.35rem;
   margin-bottom: 12px;
+  color: #fff;
 }
 
 .service-card p {
-  color: inherit;
-  opacity: 0.92;
-}
-
-.split-panel {
-  display: grid;
-  gap: 18px;
-}
-
-.panel-box {
-  padding: 28px;
-}
-
-.panel-box-light {
-  border: 1px solid #efdef0;
-  background: linear-gradient(180deg, #fff 0%, #fff8fc 100%);
-}
-
-.panel-box span {
-  display: inline-flex;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 91, 168, 0.12);
-  color: var(--primary);
-  font-weight: 700;
-  margin-bottom: 16px;
-}
-
-.panel-box h3 {
-  margin-bottom: 10px;
-  font-size: 1.18rem;
-}
-
-.panel-box p {
-  color: var(--text-soft);
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.88);
+  opacity: 1;
+  line-height: 1.75;
+  font-size: 1.02rem;
 }
 
 .portfolio-grid,
@@ -1251,182 +1201,6 @@ blockquote {
   border-color: #fff;
 }
 
-@media (max-width: 1100px) {
-  .split-section,
-  .contact-grid,
-  .post-layout,
-  .footer-wrap,
-  .space-card {
-    grid-template-columns: 1fr;
-  }
-
-  .portfolio-grid,
-  .cards-grid,
-  .testimonials-grid,
-  .blog-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cta-box {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .post-sidebar {
-    position: static;
-  }
-
-  .reverse-space-card .space-card-media,
-  .reverse-space-card .space-card-content {
-    order: initial;
-  }
-}
-
-@media (max-width: 860px) {
-  .main-nav {
-    position: absolute;
-    top: 88px;
-    right: 20px;
-    width: min(320px, calc(100% - 40px));
-    background: rgba(24, 12, 46, 0.98);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 22px;
-    padding: 18px;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-    box-shadow: var(--shadow);
-  }
-
-  .main-nav.active {
-    display: flex;
-  }
-
-  .main-nav a {
-    padding: 8px 0;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .cards-grid,
-  .portfolio-grid,
-  .testimonials-grid,
-  .blog-grid,
-  .form-row,
-  .hero-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .blog-toolbar {
-    grid-template-columns: 1fr;
-  }
-
-  .section {
-    padding: 78px 0;
-  }
-
-  .floating-cta {
-    left: 20px;
-    right: 20px;
-    text-align: center;
-  }
-
-  .whatsapp-float {
-    bottom: 95px;
-    right: 20px;
-  }
-
-  .lightbox-panel {
-    width: min(100%, calc(100% - 20px));
-    margin: 10px auto;
-    height: calc(100dvh - 20px);
-  }
-
-  .lightbox-stage img {
-    max-height: calc(100dvh - 250px);
-  }
-
-  .lightbox-arrow {
-    width: 48px;
-    height: 48px;
-    font-size: 1.6rem;
-  }
-
-  .lightbox-prev {
-    left: 0;
-  }
-
-  .lightbox-next {
-    right: 0;
-  }
-
-  .lightbox-thumb {
-    width: 58px;
-    height: 46px;
-  }
-}
-
-@media (max-width: 560px) {
-  .container {
-    width: min(var(--container), calc(100% - 28px));
-  }
-
-  .header-wrap {
-    min-height: 78px;
-  }
-
-  .logo-mark {
-    width: 42px;
-    height: 42px;
-  }
-
-  .hero-bg {
-    min-height: 82vh;
-  }
-
-  .hero-center h1 {
-    font-size: 2.45rem;
-  }
-
-  .hero-sub {
-    font-size: 1.05rem;
-  }
-
-  .cta-box h2,
-  .contact-text h2,
-  .section-heading h2,
-  .split-light h2,
-  .blog-hero h1,
-  .post-hero h1,
-  .legal-content h1,
-  .space-card-content h2,
-  .space-card-content h3 {
-    font-size: 2rem;
-  }
-
-  .service-card,
-  .testimonial-card,
-  .contact-form,
-  .panel-box,
-  .post-cta-inline,
-  .space-card {
-    padding: 22px;
-  }
-
-  .cta-box {
-    padding: 28px;
-  }
-
-  .lightbox-close {
-    width: 46px;
-    height: 46px;
-    font-size: 1.8rem;
-  }
-}
-
 .about-section {
   background: linear-gradient(180deg, #fff 0%, #fff8fc 100%);
 }
@@ -1478,51 +1252,6 @@ blockquote {
   box-shadow: 0 10px 24px rgba(80, 39, 122, 0.05);
 }
 
-
-
-.about-card h3 {
-  font-size: 1.45rem;
-  margin-bottom: 10px;
-  color: #24193a;
-}
-
-.about-card p {
-  color: var(--text-soft);
-  line-height: 1.7;
-  font-size: 1rem;
-}
-
-@media (max-width: 980px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .about-content {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 560px) {
-  .about-content h2 {
-    font-size: 2.3rem;
-  }
-
-  .about-lead {
-    font-size: 1rem;
-  }
-
-  .about-card {
-    padding: 22px;
-  }
-
-  .about-tags span {
-    font-size: 0.9rem;
-    padding: 0 14px;
-  }
-}
-
-
 .single-card-layout {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 64px;
@@ -1552,10 +1281,45 @@ blockquote {
   border-radius: 22px;
 }
 
+@media (max-width: 1100px) {
+  .contact-grid,
+  .post-layout,
+  .footer-wrap,
+  .space-card {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-grid,
+  .cards-grid,
+  .testimonials-grid,
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cta-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .post-sidebar {
+    position: static;
+  }
+
+  .reverse-space-card .space-card-media,
+  .reverse-space-card .space-card-content {
+    order: initial;
+  }
+}
+
 @media (max-width: 980px) {
+  .about-grid,
   .single-card-layout {
     grid-template-columns: 1fr;
     gap: 34px;
+  }
+
+  .about-content {
+    max-width: 100%;
   }
 
   .about-brand-card-inner {
@@ -1563,8 +1327,156 @@ blockquote {
   }
 }
 
-.logo-img {
-  height: 44px;
-  width: auto;
-  object-fit: contain;
+@media (max-width: 860px) {
+  .main-nav {
+    position: absolute;
+    top: 88px;
+    right: 20px;
+    width: min(320px, calc(100% - 40px));
+    background: rgba(24, 12, 46, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 18px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .main-nav.active {
+    display: flex;
+  }
+
+  .main-nav a {
+    padding: 8px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .cards-grid,
+  .portfolio-grid,
+  .testimonials-grid,
+  .blog-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 78px 0;
+  }
+
+  .floating-cta {
+    left: 20px;
+    right: 20px;
+    text-align: center;
+  }
+
+  .whatsapp-float {
+    bottom: 95px;
+    right: 20px;
+  }
+
+  .lightbox-panel {
+    width: min(100%, calc(100% - 20px));
+    margin: 10px auto;
+    height: calc(100dvh - 20px);
+  }
+
+  .lightbox-stage img {
+    max-height: calc(100dvh - 250px);
+  }
+
+  .lightbox-arrow {
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+  }
+
+  .lightbox-prev {
+    left: 0;
+  }
+
+  .lightbox-next {
+    right: 0;
+  }
+
+  .lightbox-thumb {
+    width: 58px;
+    height: 46px;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    width: min(var(--container), calc(100% - 28px));
+  }
+
+  .header-wrap {
+    min-height: 78px;
+  }
+
+  .hero-bg {
+    min-height: 82vh;
+    background-position: center center;
+  }
+
+  .hero-center {
+    padding: 56px 0;
+  }
+
+  .hero-center h1 {
+    font-size: 2.55rem;
+    line-height: 1.02;
+  }
+
+  .hero-sub {
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  .cta-box h2,
+  .contact-text h2,
+  .section-heading h2,
+  .about-content h2,
+  .blog-hero h1,
+  .post-hero h1,
+  .legal-content h1,
+  .space-card-content h2,
+  .space-card-content h3 {
+    font-size: 2rem;
+  }
+
+  .service-card,
+  .testimonial-card,
+  .contact-form,
+  .post-cta-inline,
+  .space-card {
+    padding: 22px;
+  }
+
+  .cta-box {
+    padding: 28px;
+  }
+
+  .lightbox-close {
+    width: 46px;
+    height: 46px;
+    font-size: 1.8rem;
+  }
+
+  .about-tags span {
+    font-size: 0.9rem;
+    padding: 0 14px;
+  }
 }

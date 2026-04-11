@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
+  /* =========================
+     MENU MOBILE
+  ========================= */
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
 
@@ -15,19 +18,31 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* =========================
+     FAQ
+  ========================= */
   const faqItems = document.querySelectorAll(".faq-item");
+
   faqItems.forEach((item) => {
     const question = item.querySelector(".faq-question");
     if (!question) return;
 
     question.addEventListener("click", function () {
       const isActive = item.classList.contains("active");
+
       faqItems.forEach((faq) => faq.classList.remove("active"));
-      if (!isActive) item.classList.add("active");
+
+      if (!isActive) {
+        item.classList.add("active");
+      }
     });
   });
 
+  /* =========================
+     FORMULÁRIO WHATSAPP
+  ========================= */
   const leadForm = document.getElementById("leadForm");
+
   if (leadForm) {
     leadForm.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -53,6 +68,9 @@ ${mensagem}`;
     });
   }
 
+  /* =========================
+     BUSCA E FILTRO DO BLOG
+  ========================= */
   const blogSearch = document.getElementById("blogSearch");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const blogCards = document.querySelectorAll(".blog-card");
@@ -103,7 +121,9 @@ ${mensagem}`;
 
   filterBlogPosts();
 
-  /* LIGHTBOX PREMIUM */
+  /* =========================
+     LIGHTBOX PREMIUM
+  ========================= */
   const galleryImages = document.querySelectorAll(".gallery-image");
   const lightbox = document.getElementById("lightbox");
   const lightboxBackdrop = document.getElementById("lightboxBackdrop");
@@ -278,5 +298,12 @@ ${mensagem}`;
         showPrevImage();
       }
     }
+  }
+
+  /* =========================
+     LUCIDE ICONS
+  ========================= */
+  if (window.lucide) {
+    window.lucide.createIcons();
   }
 });

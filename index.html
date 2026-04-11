@@ -30,18 +30,18 @@
   />
 
   <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
   <header class="site-header" id="topo">
     <div class="container header-wrap">
-      <a href="index.html" class="logo">
-  <img src="assets/logo.png" alt="Mark Solutions" class="logo-img" />
-
-  <span class="logo-text">
-    <strong>Mark Solutions</strong>
-    <small>Eventos que encantam</small>
-  </span>
-</a>
+      <a href="index.html" class="logo" aria-label="Mark Solutions">
+        <img src="assets/logo.png" alt="Mark Solutions" class="logo-img" />
+        <span class="logo-text">
+          <strong>Mark Solutions</strong>
+          <small>Eventos que encantam</small>
+        </span>
+      </a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
         <span></span>
@@ -93,32 +93,32 @@
     </section>
 
     <section class="section about-section" id="sobre">
-  <div class="container about-grid single-card-layout">
-    <div class="about-content">
-      <span class="eyebrow">Sobre a Mark Solutions</span>
-      <h2>Um espaço pensado para celebrar com leveza, beleza e experiência.</h2>
-      <p class="about-lead">
-        Criamos festas infantis e adultas em ambientes acolhedores, com temáticas especiais,
-        equipe recreativa e estrutura preparada para transformar cada comemoração em uma lembrança marcante.
-      </p>
+      <div class="container about-grid single-card-layout">
+        <div class="about-content">
+          <span class="eyebrow">Sobre a Mark Solutions</span>
+          <h2>Um espaço pensado para celebrar com leveza, beleza e experiência.</h2>
+          <p class="about-lead">
+            Criamos festas infantis e adultas em ambientes acolhedores, com temáticas especiais,
+            equipe recreativa e estrutura preparada para transformar cada comemoração em uma lembrança marcante.
+          </p>
 
-      <div class="about-tags">
-        <span>Festas infantis e adultas</span>
-        <span>Unidade em shopping</span>
-        <span>Salão de festas</span>
-        <span>Equipe recreativa</span>
-        <span>Desenhos e penteados</span>
-        <span>Temáticas especiais</span>
-      </div>
-    </div>
+          <div class="about-tags">
+            <span>Festas infantis e adultas</span>
+            <span>Unidade em shopping</span>
+            <span>Salão de festas</span>
+            <span>Equipe recreativa</span>
+            <span>Desenhos e penteados</span>
+            <span>Temáticas especiais</span>
+          </div>
+        </div>
 
-    <div class="about-brand-card">
-      <div class="about-brand-card-inner">
-        <img src="assets/banner_Mark.png" alt="Logo da Mark Solutions" class="about-brand-logo" />
+        <div class="about-brand-card">
+          <div class="about-brand-card-inner">
+            <img src="assets/banner_Mark.png" alt="Logo da Mark Solutions" class="about-brand-logo" />
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
     <section class="section dark-section" id="servicos">
       <div class="container">
@@ -132,37 +132,49 @@
 
         <div class="cards-grid">
           <article class="service-card service-card-party">
-            <div class="card-icon"></div>
+            <div class="card-icon">
+              <i data-lucide="party-popper"></i>
+            </div>
             <h3>Festas infantis</h3>
             <p>Ambientes alegres e acolhedores para aniversários cheios de magia e diversão.</p>
           </article>
 
           <article class="service-card service-card-party">
-            <div class="card-icon"></div>
+            <div class="card-icon">
+              <i data-lucide="wine"></i>
+            </div>
             <h3>Festas adultas</h3>
             <p>Espaços versáteis e elegantes para comemorações com personalidade.</p>
           </article>
 
           <article class="service-card service-card-party">
-            <div class="card-icon"></div>
+            <div class="card-icon">
+              <i data-lucide="smile"></i>
+            </div>
             <h3>Equipe recreativa</h3>
             <p>Profissionais preparados para entreter e acompanhar as crianças durante o evento.</p>
           </article>
 
           <article class="service-card service-card-party">
-            <div class="card-icon"></div>
+            <div class="card-icon">
+              <i data-lucide="palette"></i>
+            </div>
             <h3>Desenhos infantis</h3>
             <p>Momentos criativos para estimular imaginação e diversão durante a festa.</p>
           </article>
 
           <article class="service-card service-card-party">
-            <div class="card-icon"></div>
+            <div class="card-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
             <h3>Penteados</h3>
             <p>Um toque especial para deixar as crianças ainda mais encantadas com a experiência.</p>
           </article>
 
           <article class="service-card service-card-party">
-            <div class="card-icon"></div>
+            <div class="card-icon">
+              <i data-lucide="wand"></i>
+            </div>
             <h3>Temáticas especiais</h3>
             <p>Futurística, Medieval e outras propostas para criar ambientes únicos.</p>
           </article>
@@ -458,8 +470,8 @@
   <footer class="site-footer">
     <div class="container footer-wrap">
       <div class="footer-brand">
-        <a href="index.html" class="logo footer-logo">
-          <span class="logo-mark">M</span>
+        <a href="index.html" class="logo footer-logo" aria-label="Mark Solutions">
+          <img src="assets/logo.png" alt="Mark Solutions" class="logo-img" />
           <span class="logo-text">
             <strong>Mark Solutions</strong>
             <small>Eventos que encantam</small>
@@ -525,5 +537,8 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
 </body>
 </html>
