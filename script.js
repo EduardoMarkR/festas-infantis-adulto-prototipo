@@ -307,3 +307,23 @@ ${mensagem}`;
     window.lucide.createIcons();
   }
 });
+
+  /* =========================
+     VOLTAR AO TOPO
+  ========================= */
+  const backToTopLinks = document.querySelectorAll('.back-to-top, a[href="#topo"], a[href="index.html#topo"]');
+
+  backToTopLinks.forEach((link) => {
+    link.addEventListener("click", function (event) {
+      const href = this.getAttribute("href");
+
+      if (href === "#topo" || href === "index.html#topo") {
+        event.preventDefault();
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      }
+    });
+  });
